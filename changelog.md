@@ -4,6 +4,7 @@
 
 - Added coin swap (swaps secret coins for user coins)
 - Added new "coin type" setting - ensures either secret coins are swapped with user coins and vice versa
+- Updated to Geometry Dash 2.2091 (requires Geode 6.0.0)
 
 ## v1.0.6
 
