@@ -157,11 +157,11 @@ class $modify(MyEditorPauseLayer, EditorPauseLayer) {
     void onPasteLevelString(CCObject* sender) {
         std::string levelString = clipboard::read();
         levelString = Utils::processLevelString(levelString);
-        gd::string decompString = levelString;
+        std::string decompString = levelString;
         if (Utils::isCompressedLevel(decompString)) {
             decompString = ZipUtils::decompressString(decompString, false, 0);
         } else { // if you had like 1;2 for some reason instead on your clipboard
-            levelString = ZipUtils::compressString(levelString, false, 0);
+            levelString = ZipUtils::compressString(levelString, false, -1, 0);
         };
         m_editorLayer->m_level->m_levelString = levelString;
         LevelSettingsObject* obj =  Utils::LevelSettingsObject(decompString);

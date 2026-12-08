@@ -85,7 +85,7 @@ namespace Utils {
         }
 
         if (wasCompressed) {
-            result = ZipUtils::compressString(result, false, 1);
+            result = ZipUtils::compressString(result, false, -1, 1);
         }
 
         return result;
