@@ -15,18 +15,21 @@ class $modify(MyEditLevelLayer, EditLevelLayer) {
 
         if (copyLevelString) {
             auto menu = this->getChildByID("level-actions-menu");
+            if (menu) {
+                CCSprite* buttonSprite = CircleButtonSprite::create(
+                    CCLabelBMFont::create("Copy\nData", "bigFont.fnt", 0.f, CCTextAlignment::kCCTextAlignmentCenter)
+                );
+                CCMenuItemSpriteExtra* button = CCMenuItemSpriteExtra::create(
+                    buttonSprite,
+                    this,
+                    menu_selector(MyEditLevelLayer::copyLevel)
+                );
 
-            CCSprite* buttonSprite = CircleButtonSprite::create(
-                CCLabelBMFont::create("Copy\nData", "bigFont.fnt", 0.f, CCTextAlignment::kCCTextAlignmentCenter)
-            );
-            CCMenuItemSpriteExtra* button = CCMenuItemSpriteExtra::create(
-                buttonSprite,
-                this,
-                menu_selector(MyEditLevelLayer::copyLevel)
-            );
-
-            menu->addChild(button);
-            menu->updateLayout();
+                menu->addChild(button);
+                menu->updateLayout();
+            } else {
+                log::error("EditLevelLayer: level-actions-menu not found, Copy Data button not added");
+            }
         }
 
         return true;
@@ -125,6 +128,11 @@ class $modify(MyEditorPauseLayer, EditorPauseLayer) {
         if (!EditorPauseLayer::init(layer)) return false;
 
         auto menu = this->getChildByID("guidelines-menu");
+        if (!menu) menu = this->getChildByType<CCMenu>(0); // "guidelines-menu" is gone in 2.2091
+        if (!menu) {
+            log::error("EditorPauseLayer: no menu found, Copy/Paste buttons not added");
+            return true;
+        }
         bool copy = Mod::get()->getSettingValue<bool>("copy-level-string");
         bool paste = Mod::get()->getSettingValue<bool>("paste-level-string");
 
